@@ -1,0 +1,65 @@
+body.dialog-open { overflow: hidden; }
+.movie-dialog {
+  position: fixed;
+  padding: 0;
+  border: none;
+  background: var(--sheet);
+  color: var(--text);
+  border-radius: 18px;
+  box-shadow: 0 24px 100px #0008;
+  width: min(640px, 93vw);
+  max-width: none;
+  max-height: 91dvh;
+  overscroll-behavior: contain;
+}
+.movie-dialog::backdrop { background: #000b; backdrop-filter: blur(6px); }
+.dialog-inner { position: relative; }
+.dialog-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  position: absolute;
+  z-index: 1;
+  top: 15px;
+  right: 15px;
+}
+.dialog-controls button { background: #0d0d10d9; color: white; }
+.dialog-controls button:hover { background: #3a3a41; }
+.movie-photo {
+  height: clamp(190px, 35vh, 330px);
+  background-position: center 29%;
+  background-size: cover;
+  mask-image: linear-gradient(black 54%, transparent 100%);
+}
+.movie-info { position: relative; margin-top: -45px; padding: 0 34px 32px; }
+.movie-info h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 14px; }
+.dialog-actions { display: flex; gap: 12px; align-items: center; margin: 24px 0; flex-wrap: wrap; }
+.dialog-actions .glass { background: var(--wash); border-color: var(--border); }
+.dialog-actions .glass:hover { border-color: var(--text); }
+.dialog-actions svg { width: 19px; }
+.movie-info p { color: var(--soft); margin-bottom: 18px; font-size: 15px; line-height: 1.62; }
+.movie-info small { color: var(--muted); display: block; margin-bottom: 7px; }
+.credits { margin-bottom: 8px; color: var(--soft); line-height: 1.6; font-size: 14px; }
+.credits b { color: var(--muted); font-weight: 500; margin-right: 7px; }
+.external-link { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 14px; }
+.movie-info .external-link { margin-top: 14px; }
+.movie-dialog.playing { width: min(1000px, 94vw, 131dvh); background: #111115; color: #fff; }
+.playing .dialog-controls { position: static; padding: 8px; justify-content: space-between; }
+.player { background: black; aspect-ratio: 16/9; }
+.player p { text-align: center; padding: 15% 20px; }
+.player iframe, .player video { display: block; width: 100%; height: 100%; border: 0; }
+.player-info { padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.player-info .external-link { color: #ccc; }
+.player-info h2 { font-size: 20px; }
+@media (max-width: 600px) {
+  .movie-info { padding-inline: 20px; margin-top: -27px; }
+  .dialog-actions { gap: 10px; }
+  .dialog-actions .button { flex: 1 0 auto; padding-inline: 12px; }
+  .movie-info .meta-genres { flex-basis: 100%; flex-wrap: wrap; white-space: pre-wrap; }
+  .movie-info .meta-genres::before { display: none; }
+  .dialog-controls { top: 8px; right: 8px; }
+  .dialog-controls .icon-button { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}

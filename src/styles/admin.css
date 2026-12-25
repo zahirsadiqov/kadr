@@ -1,0 +1,70 @@
+.admin-page { padding-bottom: 72px; }
+.admin-page h1 { font-size: clamp(28px, 3vw, 42px); }
+.admin-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 28px 0 35px; }
+.admin-metrics > div {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: center;
+  gap: 4px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--sheet);
+  padding: 20px;
+}
+.admin-metrics svg { grid-row: span 2; color: var(--accent); width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: #ff35481a; }
+.admin-metrics span, .picks-help { color: var(--muted); font-size: 14px; }
+.admin-metrics strong { font-size: 26px; }
+.admin-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.admin-tabs button { font-weight: 650; color: var(--muted); padding: 0 0 14px; border-bottom: 3px solid transparent; }
+.admin-tabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.admin-tabs .admin-refresh { margin-left: auto; padding-inline: 4px; }
+.admin-search { max-width: 420px; margin: 20px 0; }
+.member-list { overflow: hidden; background: var(--sheet); border-radius: 16px; border: 1px solid var(--border); }
+.member-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.55fr) minmax(122px, .8fr) minmax(125px, .75fr) .72fr minmax(260px, 1.5fr);
+  padding: 18px 22px;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+}
+.member-row + .member-row { border-top: 1px solid var(--border); }
+.member-head { background: var(--wash); font-weight: 600; color: var(--muted); font-size: 13px; }
+.member-head :last-child { text-align: right; }
+.member-identity, .member-role, .member-actions { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.member-role { gap: 5px; }
+.member-role svg { color: var(--accent); }
+.member-date { color: var(--muted); }
+.member-status { color: #2ac57e; background: #29ce7818; justify-self: start; border-radius: 16px; font-weight: 600; font-size: 12px; padding: 6px 11px; }
+[data-theme="light"] .member-status { color: #036939; }
+.member-status.blocked { color: var(--accent); background: #ff35481a; }
+.member-actions { justify-content: flex-end; flex-wrap: wrap; }
+.member-actions button { border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font-size: 13px; }
+.member-actions button:hover { background: var(--wash); }
+.member-actions button:last-child { color: var(--accent); }
+.admin-no-results { text-align: center; padding-block: 42px; color: var(--muted); }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr)); gap: 14px; }
+.pick-film { display: flex; text-align: left; align-items: center; gap: 15px; color: var(--text); background: var(--sheet); border-radius: 13px; border: 1px solid var(--border); padding: 12px 16px 12px 12px; font-weight: 600; }
+.pick-film[aria-pressed="true"], .pick-film:hover { border-color: var(--accent); }
+.pick-film img { width: 48px; height: 68px; border-radius: 7px; object-fit: cover; }
+.pick-film svg { margin-left: auto; color: var(--accent); }
+.pick-film small { display: block; margin-top: 6px; color: var(--muted); font-weight: 450; }
+.confirm-dialog { padding: 28px; max-width: 430px; }
+.confirm-dialog > div { display: flex; justify-content: flex-end; margin-top: 20px; }
+@media (max-width: 1030px) {
+  .admin-metrics { grid-template-columns: 1fr 1fr; }
+  .member-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .member-head, .member-date { display: none; }
+  .member-actions { grid-column: 1/-1; justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .admin-metrics { gap: 10px; margin: 20px 0 26px; }
+  .admin-metrics > div { padding: 13px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .admin-metrics span { font-size: 12px; }
+  .admin-tabs button { font-size: 14px; }
+  .member-row { grid-template-columns: minmax(0, 1fr) auto; padding: 16px; }
+  .member-identity { grid-column: 1/-1; }
+  .member-actions { gap: 6px; }
+  .member-actions button { font-size: 12px; }
+  .confirm-dialog { max-width: 92vw; padding: 20px; }
+}

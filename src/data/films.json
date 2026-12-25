@@ -1,0 +1,758 @@
+[
+  {
+    "id": "tt15398776",
+    "title": "Oppenheimer",
+    "year": "2023",
+    "rating": "8.2",
+    "minutes": 181,
+    "genres": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "poster": "/images/posters/tt15398776.webp",
+    "cast": "Cillian Murphy, Emily Blunt, Matt Damon",
+    "director": "Christopher Nolan",
+    "trailer": "uYPbbksJxIg"
+  },
+  {
+    "id": "tt0816692",
+    "title": "Interstellar",
+    "year": "2014",
+    "rating": "8.7",
+    "minutes": 169,
+    "genres": [
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "poster": "/images/posters/tt0816692.webp",
+    "cast": "Matthew McConaughey, Anne Hathaway, Jessica Chastain",
+    "director": "Christopher Nolan",
+    "trailer": "LY19rHKAaAg"
+  },
+  {
+    "id": "tt6263850",
+    "title": "Deadpool & Wolverine",
+    "year": "2024",
+    "rating": "7.5",
+    "minutes": 128,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt6263850.webp",
+    "cast": "Ryan Reynolds, Hugh Jackman, Emma Corrin",
+    "director": "Shawn Levy",
+    "trailer": "Idh8n5XuYIA"
+  },
+  {
+    "id": "tt1877830",
+    "title": "The Batman",
+    "year": "2022",
+    "rating": "7.8",
+    "minutes": 177,
+    "genres": [
+      "Action",
+      "Crime",
+      "Mystery"
+    ],
+    "poster": "/images/posters/tt1877830.jpg",
+    "cast": "Robert Pattinson, Zoë Kravitz, Jeffrey Wright",
+    "director": "Matt Reeves",
+    "trailer": "vc7_mH2PWHs"
+  },
+  {
+    "id": "tt1630029",
+    "title": "Avatar: The Way of Water",
+    "year": "2022",
+    "rating": "7.5",
+    "minutes": 192,
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Adventure",
+      "Fantasy"
+    ],
+    "poster": "/images/posters/tt1630029.jpg",
+    "cast": "Sam Worthington, Zoe Saldaña, Sigourney Weaver",
+    "director": "James Cameron",
+    "trailer": "o5F8MOz_IDw"
+  },
+  {
+    "id": "tt10366206",
+    "title": "John Wick: Chapter 4",
+    "year": "2023",
+    "rating": "7.6",
+    "minutes": 170,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt10366206.webp",
+    "cast": "Keanu Reeves, Laurence Fishburne, George Georgiou",
+    "director": "Chad Stahelski",
+    "trailer": "yjRHZEUamCc"
+  },
+  {
+    "id": "tt9362722",
+    "title": "Spider-Man: Across the Spider-Verse",
+    "year": "2023",
+    "rating": "8.5",
+    "minutes": 140,
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "poster": "/images/posters/tt9362722.webp",
+    "cast": "Shameik Moore, Hailee Steinfeld, Brian Tyree Henry",
+    "director": "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
+    "trailer": "shW9i6k8cB0"
+  },
+  {
+    "id": "tt7286456",
+    "title": "Joker",
+    "year": "2019",
+    "rating": "8.3",
+    "minutes": 122,
+    "genres": [
+      "Drama"
+    ],
+    "poster": "/images/posters/tt7286456.jpg",
+    "cast": "Joaquin Phoenix, Robert De Niro, Zazie Beetz",
+    "director": "Todd Phillips",
+    "trailer": "zAGVQLHvwOY"
+  },
+  {
+    "id": "tt15239678",
+    "title": "Dune: Part Two",
+    "year": "2024",
+    "rating": "8.4",
+    "minutes": 167,
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt15239678.webp",
+    "cast": "Timothée Chalamet, Zendaya, Rebecca Ferguson",
+    "director": "Denis Villeneuve",
+    "trailer": "U2Qp5pL3ovA"
+  },
+  {
+    "id": "tt1745960",
+    "title": "Top Gun: Maverick",
+    "year": "2022",
+    "rating": "8.2",
+    "minutes": 131,
+    "genres": [
+      "Action",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt1745960.webp",
+    "cast": "Tom Cruise, Jennifer Connelly, Miles Teller",
+    "director": "Joseph Kosinski",
+    "trailer": "giXco2jaZ_4"
+  },
+  {
+    "id": "tt1517268",
+    "title": "Barbie",
+    "year": "2023",
+    "rating": "6.8",
+    "minutes": 114,
+    "genres": [
+      "Adventure",
+      "Comedy",
+      "Fantasy"
+    ],
+    "poster": "/images/posters/tt1517268.webp",
+    "cast": "Margot Robbie, Ryan Gosling, Issa Rae",
+    "director": "Greta Gerwig",
+    "trailer": "pBk4NYhWNMM"
+  },
+  {
+    "id": "tt1856101",
+    "title": "Blade Runner 2049",
+    "year": "2017",
+    "rating": "8.0",
+    "minutes": 164,
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Drama",
+      "Mystery"
+    ],
+    "poster": "/images/posters/tt1856101.webp",
+    "cast": "Harrison Ford, Ryan Gosling, Ana de Armas",
+    "director": "Denis Villeneuve",
+    "trailer": "geFtxCSz8xI"
+  },
+  {
+    "id": "tt1119646",
+    "title": "The Hangover",
+    "year": "2009",
+    "rating": "7.7",
+    "minutes": 100,
+    "genres": [
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt1119646.jpg",
+    "cast": "Zach Galifianakis, Bradley Cooper, Justin Bartha",
+    "director": "Todd Phillips",
+    "trailer": "tlize92ffnY"
+  },
+  {
+    "id": "tt2278388",
+    "title": "The Grand Budapest Hotel",
+    "year": "2014",
+    "rating": "8.1",
+    "minutes": 100,
+    "genres": [
+      "Comedy",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt2278388.jpg",
+    "cast": "Ralph Fiennes, F. Murray Abraham, Mathieu Amalric",
+    "director": "Wes Anderson",
+    "trailer": "G1jG8HUY4zI"
+  },
+  {
+    "id": "tt0993846",
+    "title": "The Wolf of Wall Street",
+    "year": "2013",
+    "rating": "8.2",
+    "minutes": 180,
+    "genres": [
+      "Biography",
+      "Comedy",
+      "Crime"
+    ],
+    "poster": "/images/posters/tt0993846.jpg",
+    "cast": "Leonardo DiCaprio, Jonah Hill, Margot Robbie",
+    "director": "Martin Scorsese",
+    "trailer": "Slj4-Sv-YNA"
+  },
+  {
+    "id": "tt15671028",
+    "title": "No Hard Feelings",
+    "year": "2023",
+    "rating": "6.3",
+    "minutes": 103,
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt15671028.webp",
+    "cast": "Jennifer Lawrence, Andrew Barth Feldman, Laura Benanti",
+    "director": "Gene Stupnitsky",
+    "trailer": "7psP7xBEa28"
+  },
+  {
+    "id": "tt1570728",
+    "title": "Crazy, Stupid, Love.",
+    "year": "2011",
+    "rating": "7.4",
+    "minutes": 118,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt1570728.webp",
+    "cast": "Steve Carell, Ryan Gosling, Julianne Moore",
+    "director": "Glenn Ficarra, John Requa",
+    "trailer": "8iCwtxJejik"
+  },
+  {
+    "id": "tt1431045",
+    "title": "Deadpool",
+    "year": "2016",
+    "rating": "8.0",
+    "minutes": 108,
+    "genres": [
+      "Action",
+      "Comedy",
+      "Sci-Fi"
+    ],
+    "poster": "/images/posters/tt1431045.jpg",
+    "cast": "Ryan Reynolds, Morena Baccarin, T.J. Miller",
+    "director": "Tim Miller",
+    "trailer": "9vN6DHB6bJc"
+  },
+  {
+    "id": "tt2802144",
+    "title": "Kingsman: The Secret Service",
+    "year": "2015",
+    "rating": "7.7",
+    "minutes": 129,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt2802144.webp",
+    "cast": "Colin Firth, Taron Egerton, Samuel L. Jackson",
+    "director": "Matthew Vaughn",
+    "trailer": "Th_KrhqmHk8"
+  },
+  {
+    "id": "tt6710474",
+    "title": "Everything Everywhere All at Once",
+    "year": "2022",
+    "rating": "7.7",
+    "minutes": 140,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt6710474.jpg",
+    "cast": "Michelle Yeoh, Stephanie Hsu, Jamie Lee Curtis",
+    "director": "Daniel Kwan, Daniel Scheinert",
+    "trailer": "wxN1T1uxQ2g"
+  },
+  {
+    "id": "tt3783958",
+    "title": "La La Land",
+    "year": "2016",
+    "rating": "8.0",
+    "minutes": 129,
+    "genres": [
+      "Romance",
+      "Comedy",
+      "Drama",
+      "Music"
+    ],
+    "poster": "/images/posters/tt3783958.jpg",
+    "cast": "Ryan Gosling, Emma Stone, Rosemarie DeWitt",
+    "director": "Damien Chazelle",
+    "trailer": "Zfy4rGzZDes"
+  },
+  {
+    "id": "tt0120338",
+    "title": "Titanic",
+    "year": "1997",
+    "rating": "8.0",
+    "minutes": 194,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt0120338.jpg",
+    "cast": "Leonardo DiCaprio, Kate Winslet, Billy Zane",
+    "director": "James Cameron",
+    "trailer": "wO44qBPBG4c"
+  },
+  {
+    "id": "tt0414387",
+    "title": "Pride & Prejudice",
+    "year": "2005",
+    "rating": "7.8",
+    "minutes": 128,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt0414387.jpg",
+    "cast": "Keira Knightley, Matthew Macfadyen, Brenda Blethyn",
+    "director": "Joe Wright",
+    "trailer": "tbW-pmLT5UU"
+  },
+  {
+    "id": "tt2194499",
+    "title": "About Time",
+    "year": "2013",
+    "rating": "7.8",
+    "minutes": 123,
+    "genres": [
+      "Romance",
+      "Comedy",
+      "Drama",
+      "Fantasy"
+    ],
+    "poster": "/images/posters/tt2194499.jpg",
+    "cast": "Domhnall Gleeson, Rachel McAdams, Bill Nighy",
+    "director": "Richard Curtis",
+    "trailer": "7OIFdWk83no"
+  },
+  {
+    "id": "tt0332280",
+    "title": "The Notebook",
+    "year": "2004",
+    "rating": "7.8",
+    "minutes": 123,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt0332280.jpg",
+    "cast": "Gena Rowlands, James Garner, Rachel McAdams",
+    "director": "Nick Cassavetes",
+    "trailer": "FC6biTjEyZw"
+  },
+  {
+    "id": "tt1022603",
+    "title": "500 Days of Summer",
+    "year": "2009",
+    "rating": "7.6",
+    "minutes": 95,
+    "genres": [
+      "Comedy",
+      "Drama",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt1022603.jpg",
+    "cast": "Zooey Deschanel, Joseph Gordon-Levitt, Geoffrey Arend",
+    "director": "Marc Webb",
+    "trailer": "PsD0NpFSADM"
+  },
+  {
+    "id": "tt0109830",
+    "title": "Forrest Gump",
+    "year": "1994",
+    "rating": "8.8",
+    "minutes": 142,
+    "genres": [
+      "Drama",
+      "Romance"
+    ],
+    "poster": "/images/posters/tt0109830.jpg",
+    "cast": "Tom Hanks, Robin Wright, Gary Sinise",
+    "director": "Robert Zemeckis",
+    "trailer": "0jKUpBmYO1Q"
+  },
+  {
+    "id": "tt2380307",
+    "title": "Coco",
+    "year": "2017",
+    "rating": "8.4",
+    "minutes": 105,
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt2380307.jpg",
+    "cast": "Anthony Gonzalez, Gael García Bernal, Benjamin Bratt",
+    "director": "Adrian Molina, Lee Unkrich",
+    "trailer": "Rvr68u6k5sI"
+  },
+  {
+    "id": "tt2096673",
+    "title": "Inside Out",
+    "year": "2015",
+    "rating": "8.1",
+    "minutes": 95,
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt2096673.jpg",
+    "cast": "Amy Poehler, Bill Hader, Lewis Black",
+    "director": "Ronnie Del Carmen, Pete Docter",
+    "trailer": "1HFv47QHWJU"
+  },
+  {
+    "id": "tt2948356",
+    "title": "Zootopia",
+    "year": "2016",
+    "rating": "8.0",
+    "minutes": 109,
+    "genres": [
+      "Animation",
+      "Action",
+      "Adventure"
+    ],
+    "poster": "/images/posters/tt2948356.webp",
+    "cast": "Ginnifer Goodwin, Jason Bateman, Idris Elba",
+    "director": "Jared Bush, Byron Howard, Rich Moore",
+    "trailer": "jWM0ct-OLsM"
+  },
+  {
+    "id": "tt2948372",
+    "title": "Soul",
+    "year": "2020",
+    "rating": "8.0",
+    "minutes": 101,
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt2948372.jpg",
+    "cast": "Jamie Foxx, Tina Fey, Graham Norton",
+    "director": "Pete Docter, Kemp Powers",
+    "trailer": "Gs--6c7Hn_A"
+  },
+  {
+    "id": "tt0126029",
+    "title": "Shrek",
+    "year": "2001",
+    "rating": "7.9",
+    "minutes": 90,
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt0126029.jpg",
+    "cast": "Mike Myers, Eddie Murphy, Cameron Diaz",
+    "director": "Andrew Adamson, Vicky Jenson",
+    "trailer": "ppDwfm6e498"
+  },
+  {
+    "id": "tt0266543",
+    "title": "Finding Nemo",
+    "year": "2003",
+    "rating": "8.2",
+    "minutes": 100,
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt0266543.jpg",
+    "cast": "Albert Brooks, Ellen DeGeneres, Alexander Gould",
+    "director": "Andrew Stanton, Lee Unkrich",
+    "trailer": "ZS_8btMjx2U"
+  },
+  {
+    "id": "tt0198781",
+    "title": "Monsters, Inc.",
+    "year": "2001",
+    "rating": "8.1",
+    "minutes": 92,
+    "genres": [
+      "Animation",
+      "Adventure",
+      "Comedy"
+    ],
+    "poster": "/images/posters/tt0198781.jpg",
+    "cast": "Billy Crystal, John Goodman, Mary Gibbs",
+    "director": "Pete Docter, David Silverman, Lee Unkrich",
+    "trailer": "GnuQH_ASzu8"
+  },
+  {
+    "id": "tt1375666",
+    "title": "Inception",
+    "year": "2010",
+    "rating": "8.8",
+    "minutes": 148,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt1375666.webp",
+    "cast": "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page",
+    "director": "Christopher Nolan",
+    "trailer": "cdx31ak4KbQ"
+  },
+  {
+    "id": "tt12037194",
+    "title": "Furiosa: A Mad Max Saga",
+    "year": "2024",
+    "rating": "7.4",
+    "minutes": 149,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Sci-Fi"
+    ],
+    "poster": "/images/posters/tt12037194.jpg",
+    "cast": "Anya Taylor-Joy, Chris Hemsworth, Tom Burke",
+    "director": "George Miller",
+    "trailer": "LYV3001u574"
+  },
+  {
+    "id": "tt0468569",
+    "title": "The Dark Knight",
+    "year": "2008",
+    "rating": "9.1",
+    "minutes": 152,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt0468569.jpg",
+    "cast": "Christian Bale, Heath Ledger, Aaron Eckhart",
+    "director": "Christopher Nolan",
+    "trailer": "_PZpmTj1Q8Q"
+  },
+  {
+    "id": "tt0133093",
+    "title": "The Matrix",
+    "year": "1999",
+    "rating": "8.7",
+    "minutes": 136,
+    "genres": [
+      "Action",
+      "Sci-Fi"
+    ],
+    "poster": "/images/posters/tt0133093.webp",
+    "cast": "Keanu Reeves, Laurence Fishburne, Carrie-Anne Moss",
+    "director": "Lana Wachowski, Lilly Wachowski",
+    "trailer": "FVI84Dfx2-I"
+  },
+  {
+    "id": "tt2911666",
+    "title": "John Wick",
+    "year": "2014",
+    "rating": "7.5",
+    "minutes": 101,
+    "genres": [
+      "Action",
+      "Crime",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt2911666.webp",
+    "cast": "Keanu Reeves, Michael Nyqvist, Alfie Allen",
+    "director": "Chad Stahelski",
+    "trailer": "6r0s41Ju5XA"
+  },
+  {
+    "id": "tt1160419",
+    "title": "Dune",
+    "year": "2021",
+    "rating": "8.0",
+    "minutes": 155,
+    "genres": [
+      "Sci-Fi",
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt1160419.webp",
+    "cast": "Timothée Chalamet, Rebecca Ferguson, Zendaya",
+    "director": "Denis Villeneuve",
+    "trailer": "w0HgHet0sxg"
+  },
+  {
+    "id": "tt0172495",
+    "title": "Gladiator",
+    "year": "2000",
+    "rating": "8.5",
+    "minutes": 155,
+    "genres": [
+      "Action",
+      "Adventure",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt0172495.webp",
+    "cast": "Russell Crowe, Joaquin Phoenix, Connie Nielsen",
+    "director": "Ridley Scott",
+    "trailer": "P5ieIbInFpg"
+  },
+  {
+    "id": "tt0137523",
+    "title": "Fight Club",
+    "year": "1999",
+    "rating": "8.8",
+    "minutes": 139,
+    "genres": [
+      "Crime",
+      "Drama",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt0137523.jpg",
+    "cast": "Brad Pitt, Edward Norton, Meat Loaf",
+    "director": "David Fincher",
+    "trailer": "qtRKdVHc-cE"
+  },
+  {
+    "id": "tt0111161",
+    "title": "The Shawshank Redemption",
+    "year": "1994",
+    "rating": "9.3",
+    "minutes": 142,
+    "genres": [
+      "Drama"
+    ],
+    "poster": "/images/posters/tt0111161.webp",
+    "cast": "Tim Robbins, Morgan Freeman, Bob Gunton",
+    "director": "Frank Darabont",
+    "trailer": "PLl99DlL6b4"
+  },
+  {
+    "id": "tt0068646",
+    "title": "The Godfather",
+    "year": "1972",
+    "rating": "9.2",
+    "minutes": 175,
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt0068646.jpg",
+    "cast": "Marlon Brando, Al Pacino, James Caan",
+    "director": "Francis Ford Coppola",
+    "trailer": "Ew9ngL1GZvs"
+  },
+  {
+    "id": "tt0110912",
+    "title": "Pulp Fiction",
+    "year": "1994",
+    "rating": "8.8",
+    "minutes": 154,
+    "genres": [
+      "Crime",
+      "Drama"
+    ],
+    "poster": "/images/posters/tt0110912.webp",
+    "cast": "John Travolta, Uma Thurman, Samuel L. Jackson",
+    "director": "Quentin Tarantino",
+    "trailer": "tGpTpVyI_OQ"
+  },
+  {
+    "id": "tt6751668",
+    "title": "Parasite",
+    "year": "2019",
+    "rating": "8.5",
+    "minutes": 133,
+    "genres": [
+      "Drama",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt6751668.webp",
+    "cast": "Song Kang-ho, Lee Sun-kyun, Cho Yeo-jeong",
+    "director": "Bong Joon Ho",
+    "trailer": "bM9QabAojCg"
+  },
+  {
+    "id": "tt1130884",
+    "title": "Shutter Island",
+    "year": "2010",
+    "rating": "8.2",
+    "minutes": 138,
+    "genres": [
+      "Mystery",
+      "Thriller"
+    ],
+    "poster": "/images/posters/tt1130884.webp",
+    "cast": "Leonardo DiCaprio, Emily Mortimer, Mark Ruffalo",
+    "director": "Martin Scorsese",
+    "trailer": "qdPw9x9h5CY"
+  },
+  {
+    "id": "tt1201607",
+    "title": "Harry Potter and the Deathly Hallows: Part 2",
+    "year": "2011",
+    "rating": "8.1",
+    "minutes": 130,
+    "genres": [
+      "Adventure",
+      "Family",
+      "Fantasy"
+    ],
+    "poster": "/images/posters/tt1201607.jpg",
+    "cast": "Daniel Radcliffe, Emma Watson, Rupert Grint",
+    "director": "David Yates",
+    "trailer": "kwM3kN8PNOc"
+  }
+]

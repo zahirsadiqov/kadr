@@ -1,0 +1,16 @@
+node_modules/
+.vercel/
+dist/
+.env*
+!.env.example
+.local/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.key
+*.pfx
+*.log
+playwright-report/
+test-results/
