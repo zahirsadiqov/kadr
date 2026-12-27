@@ -7,6 +7,7 @@ import { listPicks, setPick } from '../server/library.js'
 
 test('independent cloud requests preserve concurrent edits without public or stale reads', async () => {
   const db = openDatabase(':memory:')
+  db.exec('DROP TABLE avatars; DROP TABLE recovery_codes')
   let bytes = db.serialize()
   db.close()
   let version = 0
@@ -23,6 +24,10 @@ test('independent cloud requests preserve concurrent edits without public or sta
     },
   }
   const run = snapshotDatabase(storage)
+  await run(conn => {
+    assert.ok(conn.prepare('SELECT * FROM avatars').all())
+    assert.ok(conn.prepare('SELECT * FROM recovery_codes').all())
+  }, false)
   await Promise.all(['tt15239678', 'tt0816692'].map(id => run(conn => setPick(conn, id, true), true)))
   assert.deepEqual((await run(listPicks, false)).sort(), ['tt0816692', 'tt15239678'])
   assert.equal(version, 2)

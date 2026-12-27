@@ -1,20 +1,20 @@
 import { openDatabase } from './database.js'
-import { authenticate, check, currentUser, setSession, updateAccount } from './auth.js'
+import { authenticate, check, currentUser, recoverPassword, replaceCode, setSession, updateAccount } from './auth.js'
 import { accountData, users, changeUser, saveFavorite, setPick, listPicks } from './library.js'
 
-async function readJSON(req, cloud) {
+async function readJSON(req, cloud, limit) {
   const origin = process.env.KADR_ORIGIN || (cloud || req.socket.encrypted ? 'https://' : 'http://') + req.headers.host
   check(req.headers.origin === origin && req.headers['sec-fetch-site'] !== 'cross-site', 403, 'forbidden')
   check(req.headers['content-type']?.split(';')[0] === 'application/json', 415, 'invalid')
   let raw = ''
   if (cloud && req.body !== undefined) {
     raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body)
-    check(raw.length <= 8192, 413, 'invalid')
+    check(raw.length <= limit, 413, 'invalid')
   } else {
     req.setEncoding('utf8')
     for await (const chunk of req) {
       raw += chunk
-      check(raw.length <= 8192, 413, 'invalid')
+      check(raw.length <= limit, 413, 'invalid')
     }
   }
   try {
@@ -47,9 +47,12 @@ export function accountHandler(withDatabase, cloud = false) {
     const user = currentUser(db, req)
     if (method === 'GET' && path === '/session') return accountData(db, user)
     if (method === 'POST' && (path === '/login' || path === '/register')) {
-      const id = await authenticate(db, body, path === '/register')
+      const { id, recoveryCode } = await authenticate(db, body, path === '/register')
       setSession(db, req, res, id)
-      return accountData(db, currentUser(db, req))
+      return { ...accountData(db, currentUser(db, req)), recoveryCode }
+    }
+    if (method === 'POST' && path === '/recover') {
+      return { recoveryCode: await recoverPassword(db, body) }
     }
     if (method === 'POST' && path === '/logout') {
       setSession(db, req, res, null)
@@ -57,10 +60,13 @@ export function accountHandler(withDatabase, cloud = false) {
     }
 
     check(user, 401, 'sessionEnded')
+    if (method === 'POST' && path === '/recovery-code') {
+      return { recoveryCode: await replaceCode(db, user.id, body.current) }
+    }
     if (method === 'PATCH' && path === '/profile') {
-      await updateAccount(db, user.id, body)
+      const recoveryCode = await updateAccount(db, user.id, body)
       if (body.password) setSession(db, req, res, user.id)
-      return accountData(db, currentUser(db, req))
+      return { ...accountData(db, currentUser(db, req)), recoveryCode }
     }
     const favorite = path.match(/^\/favorites\/([\w-]+)$/)
     if (favorite && ['PUT', 'DELETE'].includes(method)) {
@@ -93,8 +99,8 @@ export function accountHandler(withDatabase, cloud = false) {
       const path = cloud && url.pathname === '/api/kadr'
         ? '/' + (url.searchParams.get('route') || req.query?.route || '')
         : url.pathname.slice(4)
-      const body = method === 'GET' ? null : await readJSON(req, cloud)
-      if (['/register', '/login', '/profile'].includes(path) && method !== 'GET') {
+      const body = method === 'GET' ? null : await readJSON(req, cloud, path === '/profile' ? 73728 : 8192)
+      if (['/register', '/login', '/profile', '/recover', '/recovery-code'].includes(path) && method !== 'GET') {
         limit((cloud && req.headers['x-vercel-forwarded-for']) || req.socket.remoteAddress)
       }
       // Keep each attempt isolated. Send a new session cookie only after its write commits.

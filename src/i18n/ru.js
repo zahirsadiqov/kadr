@@ -1,4 +1,5 @@
 export default {
+  aboutMovie: 'О фильме', characters: 'Главные герои',
   classics: 'Немое кино', videoError: 'Видео недоступно. Попробуйте открыть фильм на странице источника.',
   home: 'Главная', movies: 'Фильмы', genres: 'Жанры', favorites: 'Избранное',
   language: 'Язык', themeLight: 'Светлая тема', themeDark: 'Тёмная тема', menu: 'Меню',

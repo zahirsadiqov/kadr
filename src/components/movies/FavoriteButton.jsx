@@ -11,7 +11,7 @@ export function FavoriteButton({ movie, withLabel = false }) {
       onClick={() => toggleFavorite(movie)} title={label}
       aria-label={label + ' · ' + movieTitle(movie, lang)} aria-pressed={active}>
       <Heart fill={active ? 'currentColor' : 'none'} />
-      {withLabel && (active ? t.saved : t.add)}
+      {withLabel && <span>{active ? t.saved : t.add}</span>}
     </button>
   )
 }

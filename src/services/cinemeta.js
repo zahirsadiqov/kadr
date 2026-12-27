@@ -26,7 +26,7 @@ export function parseMovie(meta) {
     director: names(meta.director),
     cast: names(meta.cast),
     trailer: /^[\w-]{11}$/.test(trailer) ? trailer : null,
-    needsDetails: !meta.genres,
+    needsDetails: !meta.genres || !meta.description || !meta.cast?.length,
   }
 }
 

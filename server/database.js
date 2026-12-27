@@ -37,7 +37,22 @@ export function openDatabase(path = process.env.KADR_DB || resolve('.local', 'pr
       expires INTEGER NOT NULL
     );
   `)
+  ensureProfileTables(db)
   return db
+}
+
+// Cloud snapshots may predate these tables. This also runs after deserialize().
+export function ensureProfileTables(db) {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS avatars (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      jpeg BLOB NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS recovery_codes (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      digest TEXT NOT NULL
+    );
+  `)
 }
 
 export function transaction(db, fn) {

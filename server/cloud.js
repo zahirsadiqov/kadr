@@ -1,5 +1,5 @@
 import { BlobPreconditionFailedError, get, put } from '@vercel/blob'
-import { openDatabase } from './database.js'
+import { ensureProfileTables, openDatabase } from './database.js'
 
 export const snapshotPath = 'accounts/kadr.sqlite'
 const access = 'private'
@@ -14,6 +14,7 @@ export function snapshotDatabase(storage = { get, put }) {
       const db = openDatabase(':memory:')
       try {
         db.deserialize(new Uint8Array(await new Response(snapshot.stream).arrayBuffer()))
+        ensureProfileTables(db)
         const result = await action(db)
         if (write) {
           // The CDN prefixes a compressed GET's tag with W/. Blob writes

@@ -11,6 +11,12 @@ Kadr React və Vite ilə hazırlanmış film kataloqudur. İnterfeys Azərbaycan
 - `api/kadr.js` Vercel funksiyası hesab sorğularını qəbul edir. Yalnız Production mühitindəki məxfi `kadr-private` Blob yaddaşına server vasitəsilə müraciət olunur. `BLOB_READ_WRITE_TOKEN` dəyərini müştəri koduna əlavə etmə. `scripts/initialize-store.js` yalnız tamamilə yeni, boş yaddaşın ilkin qurulması üçündür.
 - Bu quruluş kiçik kataloq üçün nəzərdə tutulub. Sorğu zamanı SQLite bazasının tam nüsxəsi yaddaşa oxunur. Yazı zamanı versiya dəyişibsə əməliyyat təkrar edilir. İstifadəçi sayı və yazma tezliyi artdıqda ayrıca verilənlər bazasına keçmək məqsədəuyğundur.
 
+## Profil və şifrə bərpası
+
+- Profil menyusundan adını və ya **Hesab ayarları** düyməsini seç. **Şəkil seç** ilə 15 MB-a qədər şəkil yüklə və **Yadda saxla** düyməsinə bas. Brauzer şəklin ortasını kvadrat şəklində kəsir. Server yalnız 192 × 192 ölçülü JPEG nüsxəsini saxlayır.
+- Qeydiyyatdan sonra göstərilən bərpa kodunu endir və təhlükəsiz yerdə saxla. Mövcud hesabda **Hesab ayarları → Bərpa kodu yarat** bölməsində hazırkı şifrəni daxil etməklə yeni kod ala bilərsən. Yeni kod əvvəlkini ləğv edir.
+- **Daxil ol → Şifrəni unutmusan?** bölməsində e-poçt, saxladığın kod və yeni şifrəni daxil et. Bütün açıq sessiyalar bağlanır. Bərpadan və ya şifrə dəyişikliyindən sonra yeni kodu saxla. E-poçtla kod göndərilmir. Şifrəni və kodu birlikdə itirsən, saytdan hesabı bərpa edə bilməyəcəksən.
+
 ## İşə salmaq
 
 Node.js 24 və npm ilə sınaqdan keçirilib. Layihə qovluğunda bu əmrləri işlət.
@@ -62,6 +68,8 @@ Hesab məlumatları `.local/private/kadr.sqlite` faylında qalır. Bu qovluğu p
 | `tests/` | Node.js və Playwright sınaqları |
 
 ## Kataloq və video
+
+Film pəncərəsi və video pleyerinin altındakı bölmə süjeti, əsas obrazları və aktyorları göstərir. Yerli filmlərdə `src/data/characters.js` faylındakı adların sırası aktyorların sırasına uyğundur. Onlayn nəticələrdə [Wikidata](https://www.wikidata.org/wiki/Property:P453) sorğusu IMDb identifikatoruna görə obrazları tapır. Uyğunluq yoxdursa, yalnız Cinemeta-nın verdiyi aktyor adları göstərilir.
 
 - Yerli kataloqda 48 treylerli film, 6 qısametrajlı film və 6 səssiz klassik film var. Bu filmlərin məlumatları, afişaları və təsvirləri API müvəqqəti əlçatmaz olanda da görünür. Video və əlavə onlayn nəticələr üçün internet tələb olunur.
 - [Cinemeta](https://github.com/Stremio/stremio-addons/blob/master/docs/tutorial/using-cinemeta.md) onlayn kataloqu, film axtarışını və əlavə məlumatları təmin edir. Nəticələr IMDb identifikatoruna görə birləşdirilir. Axtarışda adın orijinalını, yerli filmlər üçün isə tərcüməsini, rejissorun və ya aktyorun adını yazmaq olar. Əlavə API nəticələrinin təsvirləri mənbədəki dildə göstərilir.

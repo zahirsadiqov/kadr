@@ -38,7 +38,7 @@ export default function App() {
           {' · '}<a href="https://studio.blender.org/films/" target="_blank" rel="noreferrer">Blender Studio</a></span>
       </footer>
       {selection && <MovieDialog selection={selection} />}
-      {form && <AccountDialog navigate={navigate} />}
+      {form && <AccountDialog key={form.mode} navigate={navigate} />}
       {notice && <div className="account-toast" role="status">{t.account[notice] || t.account.serverError}</div>}
     </>
   )

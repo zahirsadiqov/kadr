@@ -1,6 +1,7 @@
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
 import { transaction } from './database.js'
+import { avatarBytes } from './avatar.js'
 
 const derive = promisify(scrypt)
 const options = { N: 65536, r: 8, p: 2, maxmem: 96 * 1024 * 1024 }
@@ -73,23 +74,69 @@ export async function authenticate(db, body, register) {
       db.prepare("UPDATE users SET role = 'admin' WHERE email = ?").run(email)
       db.prepare('DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = ?)').run(email)
     }
-    return getByEmail.get(email).id
+    const { id } = getByEmail.get(email)
+    return { id, recoveryCode: register || invite ? issueCode(db, id) : undefined }
+  })
+}
+
+function issueCode(db, id) {
+  const raw = randomBytes(16).toString('hex').toUpperCase()
+  db.prepare('INSERT OR REPLACE INTO recovery_codes(user_id, digest) VALUES(?, ?)').run(id, digest(raw))
+  return raw.match(/.{4}/g).join('-')
+}
+
+async function confirmPassword(db, id, current) {
+  const user = db.prepare('SELECT password_hash FROM users WHERE id = ? AND blocked = 0').get(id)
+  check(user, 401, 'sessionEnded')
+  check(typeof current === 'string' && current.length <= 128 && await matches(current, user.password_hash), 400, 'wrongCurrent')
+  return user.password_hash
+}
+
+export async function replaceCode(db, id, current) {
+  const previous = await confirmPassword(db, id, current)
+  return transaction(db, () => {
+    check(db.prepare('SELECT 1 FROM users WHERE id = ? AND password_hash = ? AND blocked = 0')
+      .get(id, previous), 401, 'sessionEnded')
+    return issueCode(db, id)
+  })
+}
+
+export async function recoverPassword(db, body) {
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+  const code = typeof body.code === 'string' ? body.code.replace(/[\s-]/g, '').toUpperCase() : ''
+  check(/^[A-F0-9]{32}$/.test(code), 400, 'invalidCode')
+  const key = digest(code)
+  const user = db.prepare(`SELECT u.id FROM users u JOIN recovery_codes r ON u.id = r.user_id
+    WHERE u.email = ? AND u.blocked = 0 AND r.digest = ?`).get(email, key)
+  check(user, 400, 'invalidCode')
+  const hash = await hashPassword(body.password)
+  return transaction(db, () => {
+    check(db.prepare('DELETE FROM recovery_codes WHERE user_id = ? AND digest = ?')
+      .run(user.id, key).changes, 400, 'invalidCode')
+    check(db.prepare('UPDATE users SET password_hash = ? WHERE id = ? AND blocked = 0')
+      .run(hash, user.id).changes, 400, 'invalidCode')
+    db.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id)
+    return issueCode(db, user.id)
   })
 }
 
 export async function updateAccount(db, id, body) {
   const name = displayName(body.name)
-  if (!body.password) {
-    db.prepare('UPDATE users SET name = ? WHERE id = ?').run(name, id)
-    return
-  }
-  const user = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(id)
-  check(typeof body.current === 'string' && await matches(body.current, user.password_hash), 400, 'wrongCurrent')
-  const hash = await hashPassword(body.password)
-  transaction(db, () => {
+  const avatar = avatarBytes(body.avatar)
+  check(avatar !== false, 400, 'badAvatar')
+  const previous = body.password && await confirmPassword(db, id, body.current)
+  const hash = body.password && await hashPassword(body.password)
+  return transaction(db, () => {
+    if (avatar === null) db.prepare('DELETE FROM avatars WHERE user_id = ?').run(id)
+    else if (avatar) db.prepare('INSERT OR REPLACE INTO avatars(user_id, jpeg) VALUES(?, ?)').run(id, avatar)
+    if (!hash) {
+      db.prepare('UPDATE users SET name = ? WHERE id = ?').run(name, id)
+      return
+    }
     check(db.prepare('UPDATE users SET name = ?, password_hash = ? WHERE id = ? AND password_hash = ? AND blocked = 0')
-      .run(name, hash, id, user.password_hash).changes, 401, 'sessionEnded')
+      .run(name, hash, id, previous).changes, 401, 'sessionEnded')
     db.prepare('DELETE FROM sessions WHERE user_id = ?').run(id)
+    return issueCode(db, id)
   })
 }
 
@@ -101,9 +148,13 @@ function cookieDigest(req) {
 export function currentUser(db, req) {
   const key = cookieDigest(req)
   if (!key) return null
-  return db.prepare(`SELECT u.id, u.email, u.name, u.role, u.created_at AS createdAt
+  const user = db.prepare(`SELECT u.id, u.email, u.name, u.role, u.created_at AS createdAt
     FROM users u JOIN sessions s ON s.user_id = u.id
     WHERE s.digest = ? AND s.expires > ? AND u.blocked = 0`).get(key, Date.now()) || null
+  if (!user) return null
+  const photo = db.prepare('SELECT jpeg FROM avatars WHERE user_id = ?').get(user.id)
+  user.avatar = photo ? 'data:image/jpeg;base64,' + Buffer.from(photo.jpeg).toString('base64') : null
+  return user
 }
 
 export function setSession(db, req, res, userId) {

@@ -62,12 +62,12 @@ export function useAccount() {
   }, [notice])
 
   async function submitAccount(mode, data) {
-    const result = await accountRequest(mode, mode === 'profile' ? 'PATCH' : 'POST', data)
+    const { recoveryCode, ...result } = await accountRequest(mode, mode === 'profile' ? 'PATCH' : 'POST', data)
     generation.current++
-    setAccount(result)
+    if (mode !== 'recover' && mode !== 'recovery-code') setAccount(result)
     setReady(true)
-    setForm(null)
-    setNotice({ profile: 'updated', register: 'registered', login: 'signedIn', logout: 'signedOut' }[mode])
+    setForm(recoveryCode ? { mode: 'backup', code: recoveryCode, reset: mode === 'recover', email: data.email } : null)
+    setNotice(recoveryCode ? '' : { profile: 'updated', login: 'signedIn', logout: 'signedOut' }[mode])
     return result.user
   }
 

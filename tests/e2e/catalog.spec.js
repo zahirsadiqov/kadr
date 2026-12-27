@@ -8,10 +8,14 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://v3-cinemeta.strem.io/**', route => {
     const path = route.request().url()
     if (path.includes('/meta/')) return route.fulfill({ json: {
-      meta: { ...result, runtime: '138 min', genres: ['Action'], director: ['Lana Wachowski'] },
+      meta: { ...result, runtime: '138 min', genres: ['Action'], director: ['Lana Wachowski'],
+        cast: ['Keanu Reeves'], description: 'Neo returns to the Matrix.' },
     } })
     return route.fulfill({ json: { metas: path.includes('search=Reloaded') ? [result] : [] } })
   })
+  await page.route('https://query.wikidata.org/**', route => route.fulfill({ json: {
+    results: { bindings: [{ actorLabel: { value: 'Keanu Reeves' }, partLabel: { value: 'Neo' } }] },
+  } }))
   await page.goto('/')
 })
 
@@ -53,11 +57,30 @@ test('search combines local and remote titles, fetches movie details, and clears
   await input.fill('Reloaded')
   await page.getByRole('button', { name: result.name, exact: true }).click()
   await expect(page.locator('dialog')).toContainText('Lana Wachowski')
+  await expect(page.locator('dialog .character-list')).toContainText('Neo')
+  await expect(page.locator('dialog .movie-story p')).toContainText('Neo returns')
   await page.keyboard.press('Escape')
   await input.fill('zzznothing')
   await expect(page.locator('.empty-state h2')).toHaveText('Film tapılmadı')
   await input.press('Escape')
   await expect(page.locator('.hero')).toBeVisible()
+})
+
+test('synopsis and lead roles appear in details and under the player on all screen sizes', async ({ page }) => {
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ body: '' }))
+  for (const width of [1366, 768, 360]) {
+    await page.setViewportSize({ width, height: 810 })
+    await page.locator('.hero .glass:not(.favorite)').click()
+    const dialog = page.locator('.movie-dialog')
+    for (const playing of [false, true]) {
+      if (playing) await dialog.locator('.dialog-actions .primary').click()
+      await expect(dialog.locator('.movie-story p')).toContainText('Pol Atreydes')
+      await expect(dialog.locator('.character-list li').first()).toContainText('Paul Atreides')
+      await expect(dialog.locator('.character-list li').first()).toContainText('Timothée Chalamet')
+      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy()
+    }
+    await page.keyboard.press('Escape')
+  }
 })
 
 test('mobile search, menu and full movies remain accessible', async ({ page }) => {
