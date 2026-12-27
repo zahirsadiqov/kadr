@@ -1,4 +1,5 @@
 import { Header } from './components/layout/Header.jsx'
+import { Footer } from './components/layout/Footer.jsx'
 import { MovieDialog } from './components/movies/MovieDialog.jsx'
 import { AccountDialog } from './components/account/AccountDialog.jsx'
 import { AdminPage } from './pages/AdminPage.jsx'
@@ -32,11 +33,7 @@ export default function App() {
               : <CatalogPage route={route} navigate={navigate} catalog={catalog} latest={latest}
                 online={online} highlights={highlights} />}
       </main>
-      <footer className="container">
-        <span>© Kadr</span>
-        <span>{t.source} · <a href="https://www.stremio.com/" target="_blank" rel="noreferrer">Cinemeta</a>
-          {' · '}<a href="https://studio.blender.org/films/" target="_blank" rel="noreferrer">Blender Studio</a></span>
-      </footer>
+      <Footer />
       {selection && <MovieDialog selection={selection} />}
       {form && <AccountDialog key={form.mode} navigate={navigate} />}
       {notice && <div className="account-toast" role="status">{t.account[notice] || t.account.serverError}</div>}

@@ -19,6 +19,27 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/')
 })
 
+test('developer contact links work across screen sizes, themes and languages', async ({ page }) => {
+  const footer = page.getByRole('contentinfo')
+  const links = footer.locator('address a')
+  await expect(links).toHaveCount(4)
+  expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual([
+    'tel:+994515858517', 'mailto:zahirsadiqov075@gmail.com',
+    'https://github.com/zahirsadiqov', 'https://www.linkedin.com/in/zahir-sadiqov-601596292/',
+  ])
+  await expect(footer).toContainText('Saytı hazırladı')
+  await page.locator('.theme').click()
+  await page.locator('.language').click()
+  await page.getByText('Русский', { exact: true }).click()
+  await expect(footer).toContainText('Разработчик сайта')
+  for (const width of [1440, 1024, 768, 375, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    await footer.scrollIntoViewIfNeeded()
+    expect(await footer.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    await expect(footer.getByRole('link', { name: 'LinkedIn' })).toBeInViewport()
+  }
+})
+
 test('carousel, dialog and favorites persist after reload', async ({ page }) => {
   await page.getByRole('button', { name: 'Növbəti' }).first().click()
   await expect(page.locator('h1 img')).toHaveAttribute('alt', 'Interstellar')

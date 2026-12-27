@@ -1,4 +1,5 @@
 export default {
+  developer: 'Saytı hazırladı',
   aboutMovie: 'Film haqqında', characters: 'Əsas obrazlar',
   classics: 'Səssiz kino', videoError: 'Video açılmadı. Filmi mənbə səhifəsindən izləyə bilərsən.',
   home: 'Ana səhifə', movies: 'Filmlər', genres: 'Janrlar', favorites: 'Sevimlilər',

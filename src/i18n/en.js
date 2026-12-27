@@ -1,4 +1,5 @@
 export default {
+  developer: 'Developed by',
   aboutMovie: 'About the film', characters: 'Main characters',
   classics: 'Silent classics', videoError: 'Video unavailable. Try watching on the source page.',
   home: 'Home', movies: 'Movies', genres: 'Genres', favorites: 'Favorites',
